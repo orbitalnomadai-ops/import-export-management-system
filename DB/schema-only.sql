@@ -55,9 +55,9 @@ CREATE TABLE IF NOT EXISTS `shipments` (
   KEY `idx_shipments_weight_category` (`weight_category_id`),
   CONSTRAINT `chk_shipments_distinct_locations` CHECK (`departure_location_id` <> `arrival_location_id`),
   CONSTRAINT `chk_shipments_nonnegative_cost` CHECK (`cost` >= 0),
-  CONSTRAINT `fk_shipments_departure` FOREIGN KEY (`departure_location_id`) REFERENCES `locations` (`id`) ON UPDATE CASCADE ON DELETE RESTRICT,
-  CONSTRAINT `fk_shipments_arrival` FOREIGN KEY (`arrival_location_id`) REFERENCES `locations` (`id`) ON UPDATE CASCADE ON DELETE RESTRICT,
-  CONSTRAINT `fk_shipments_weight_category` FOREIGN KEY (`weight_category_id`) REFERENCES `weight_categories` (`id`) ON UPDATE CASCADE ON DELETE RESTRICT
+  CONSTRAINT `fk_shipments_departure` FOREIGN KEY (`departure_location_id`) REFERENCES `locations` (`id`) ON UPDATE RESTRICT ON DELETE RESTRICT,
+  CONSTRAINT `fk_shipments_arrival` FOREIGN KEY (`arrival_location_id`) REFERENCES `locations` (`id`) ON UPDATE RESTRICT ON DELETE RESTRICT,
+  CONSTRAINT `fk_shipments_weight_category` FOREIGN KEY (`weight_category_id`) REFERENCES `weight_categories` (`id`) ON UPDATE RESTRICT ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `exports` (
