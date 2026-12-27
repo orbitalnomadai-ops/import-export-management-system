@@ -49,7 +49,10 @@ if (!$shipment) {
 $unitCost = (float)$shipment['cost'];
 // Preserve the existing form's published rule: category ID 1 is a flat charge; other categories multiply by weight.
 // Mevcut formdaki kuralı koru: 1 numaralı kategori sabit ücrettir; diğer kategoriler ağırlıkla çarpılır.
-$totalCost = ((int)$fields['weight_category'] === 1) ? $unitCost : $unitCost * (float)$fields['num_kg'];
+$totalCost = round(
+    ((int)$fields['weight_category'] === 1) ? $unitCost : $unitCost * (float)$fields['num_kg'],
+    2
+);
 $duration = (string)$shipment['duration'];
 $employeeId = (int)$employee['id'];
 

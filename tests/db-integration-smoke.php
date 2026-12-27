@@ -72,7 +72,7 @@ try {
     $package = 'Synthetic test package';
     $weight = 4.25;
     $unitCost = $cost;
-    $totalCost = $cost * $weight;
+    $totalCost = round($cost * $weight, 2);
     $today = date('Y-m-d');
     $employeeId = (int)$admin['id'];
     $mode = 'air';
