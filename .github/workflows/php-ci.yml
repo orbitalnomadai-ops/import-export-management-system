@@ -1,0 +1,58 @@
+name: Import Export PHP and database checks
+
+permissions:
+  contents: read
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      IEMS_DB_HOST: 127.0.0.1
+      IEMS_DB_USER: root
+      IEMS_DB_PASSWORD: root
+      IEMS_DB_NAME: import_export
+      IEMS_BOOTSTRAP_ADMIN_CODE: CI-ADMIN
+      IEMS_BOOTSTRAP_ADMIN_NAME: CI Administrator
+      IEMS_BOOTSTRAP_ADMIN_EMAIL: phase3-admin@example.invalid
+      IEMS_BOOTSTRAP_ADMIN_DOB: '1990-01-01'
+      IEMS_BOOTSTRAP_ADMIN_PASSWORD: 'CI-only-test-password-ChangeMe-2026'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli
+      - name: Lint first-party PHP files
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do php -l "$file"; done < <(find . -type f -name '*.php' ! -path './vendor/*' ! -path './bars/vendor/*' -print0)
+      - name: Run pure security and schema tests
+        run: |
+          bash tests/security-smoke.sh
+          php tests/security-unit.php
+          php tests/schema-contract.php
+      - name: Install candidate database schema
+        run: mysql --host=127.0.0.1 --user=root --password=root < DB/schema-only.sql
+      - name: Create a temporary CI administrator
+        run: php tools/create-first-admin.php
+      - name: Run database integration smoke test
+        run: php tests/db-integration-smoke.php

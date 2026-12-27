@@ -1,0 +1,26 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+config.local.php
+
+# Local databases and exports
+*.sql
+!DB/schema-only.sql
+*.sqlite
+*.db
+*.log
+
+# Runtime / generated files
+uploads/
+tmp/
+.DS_Store
+Thumbs.db
+
+# Generated exports / local records
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.pdf
+*.sql.gz
